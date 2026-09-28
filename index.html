@@ -280,8 +280,8 @@ async function confirmBooking(){
   const msg = 'Olá! Passando para confirmar o agendamento do meu corte. \uD83D\uDC88\n\uD83D\uDCC5 Dia: '+day.fullLabel+'\n\uD83D\uDD52 Horário: '+selectedSlot+'\n\uD83D\uDC64 Nome: '+name;
   const barberPhone = (stateData.barberPhone || '').trim();
   const url = barberPhone
-    ? 'https://wa.me/'+barberPhone+'?text='+encodeURIComponent(msg)
-    : 'https://wa.me/?text='+encodeURIComponent(msg);
+    ? 'https://api.whatsapp.com/send?phone='+barberPhone+'&text='+encodeURIComponent(msg)
+    : 'https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
 
   document.getElementById('formStep').style.display='none';
   document.getElementById('waStep').style.display='block';
